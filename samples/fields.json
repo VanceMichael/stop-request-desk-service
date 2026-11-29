@@ -1,0 +1,64 @@
+{
+  "platforms": {
+    "id": "text",
+    "name": "text",
+    "access": "text"
+  },
+  "trips": {
+    "id": "text",
+    "run": "text",
+    "vehicle": "text",
+    "duty": "int",
+    "start": "int"
+  },
+  "visits": {
+    "id": "text",
+    "trip": "@trips",
+    "platform": "@platforms",
+    "direction": "text",
+    "position": "int",
+    "due": "int"
+  },
+  "requests": {
+    "id": "text",
+    "kind": "text",
+    "platform": "@platforms",
+    "visit": "@visits",
+    "trip": "@trips",
+    "at": "int",
+    "helper": "text"
+  },
+  "closures": {
+    "id": "text",
+    "platform": "@platforms",
+    "from": "int",
+    "to": "int",
+    "alternative": "@platforms"
+  },
+  "cab_messages": {
+    "id": "text",
+    "trip": "@trips",
+    "visit": "@visits",
+    "seq": "int",
+    "arrival": "int",
+    "occurred": "int",
+    "kind": "text",
+    "request": "@requests"
+  },
+  "handover": {
+    "id": "text",
+    "request": "@requests",
+    "first": "@trips",
+    "next": "@trips",
+    "platform": "@platforms",
+    "at": "int",
+    "kind": "text"
+  },
+  "wayside_reports": {
+    "id": "text",
+    "platform": "@platforms",
+    "visit": "@visits",
+    "at": "int",
+    "kind": "text"
+  }
+}

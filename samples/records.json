@@ -1,0 +1,261 @@
+{
+  "platforms": [
+    {
+      "id": "P1",
+      "name": "槐桥",
+      "access": "ramp"
+    },
+    {
+      "id": "P2",
+      "name": "槐桥东",
+      "access": "none"
+    },
+    {
+      "id": "P3",
+      "name": "堤边路",
+      "access": "ramp"
+    }
+  ],
+  "trips": [
+    {
+      "id": "T1",
+      "run": "环线顺时",
+      "vehicle": "BUS-A",
+      "duty": 12,
+      "start": 480
+    },
+    {
+      "id": "T2",
+      "run": "环线顺时",
+      "vehicle": "BUS-B",
+      "duty": 4,
+      "start": 490
+    },
+    {
+      "id": "T3",
+      "run": "反向支线",
+      "vehicle": "BUS-C",
+      "duty": 9,
+      "start": 487
+    }
+  ],
+  "visits": [
+    {
+      "id": "A1",
+      "trip": "T1",
+      "platform": "P1",
+      "direction": "clockwise",
+      "position": 1,
+      "due": 485
+    },
+    {
+      "id": "A2",
+      "trip": "T1",
+      "platform": "P1",
+      "direction": "clockwise",
+      "position": 4,
+      "due": 508
+    },
+    {
+      "id": "A3",
+      "trip": "T1",
+      "platform": "P3",
+      "direction": "clockwise",
+      "position": 5,
+      "due": 515
+    },
+    {
+      "id": "B1",
+      "trip": "T2",
+      "platform": "P1",
+      "direction": "clockwise",
+      "position": 1,
+      "due": 494
+    },
+    {
+      "id": "B2",
+      "trip": "T2",
+      "platform": "P1",
+      "direction": "clockwise",
+      "position": 4,
+      "due": 520
+    },
+    {
+      "id": "B3",
+      "trip": "T2",
+      "platform": "P3",
+      "direction": "clockwise",
+      "position": 5,
+      "due": 526
+    },
+    {
+      "id": "C1",
+      "trip": "T3",
+      "platform": "P1",
+      "direction": "counterclockwise",
+      "position": 1,
+      "due": 492
+    }
+  ],
+  "requests": [
+    {
+      "id": "R1",
+      "kind": "wait",
+      "platform": "P1",
+      "visit": "A2",
+      "trip": null,
+      "at": 501,
+      "helper": null
+    },
+    {
+      "id": "R2",
+      "kind": "assist",
+      "platform": "P1",
+      "visit": "A2",
+      "trip": "T1",
+      "at": 486,
+      "helper": "H-1"
+    },
+    {
+      "id": "R3",
+      "kind": "wait",
+      "platform": "P1",
+      "visit": "B2",
+      "trip": null,
+      "at": 512,
+      "helper": null
+    },
+    {
+      "id": "R4",
+      "kind": "cancelWait",
+      "platform": "P1",
+      "visit": "A2",
+      "trip": null,
+      "at": 506,
+      "helper": null
+    }
+  ],
+  "closures": [
+    {
+      "id": "CL1",
+      "platform": "P1",
+      "from": 507,
+      "to": 530,
+      "alternative": "P3"
+    }
+  ],
+  "cab_messages": [
+    {
+      "id": "M1",
+      "trip": "T1",
+      "visit": "A2",
+      "seq": 66,
+      "arrival": 1,
+      "occurred": 504,
+      "kind": "approach",
+      "request": null
+    },
+    {
+      "id": "M2",
+      "trip": "T2",
+      "visit": "B3",
+      "seq": 11,
+      "arrival": 2,
+      "occurred": 513,
+      "kind": "takeoverConfirmed",
+      "request": "R2"
+    },
+    {
+      "id": "M3",
+      "trip": "T1",
+      "visit": "A2",
+      "seq": 65,
+      "arrival": 3,
+      "occurred": 503,
+      "kind": "bell",
+      "request": "R2"
+    },
+    {
+      "id": "M4",
+      "trip": "T1",
+      "visit": "A2",
+      "seq": 65,
+      "arrival": 4,
+      "occurred": 503,
+      "kind": "bell",
+      "request": "R2"
+    },
+    {
+      "id": "M5",
+      "trip": "T1",
+      "visit": "A2",
+      "seq": 67,
+      "arrival": 5,
+      "occurred": 509,
+      "kind": "passed",
+      "request": null
+    },
+    {
+      "id": "M6",
+      "trip": "T2",
+      "visit": "B3",
+      "seq": 12,
+      "arrival": 6,
+      "occurred": 527,
+      "kind": "actualStop",
+      "request": "R2"
+    }
+  ],
+  "handover": [
+    {
+      "id": "H1",
+      "request": "R2",
+      "first": "T1",
+      "next": "T2",
+      "platform": "P3",
+      "at": 511,
+      "kind": "vehicleChanged"
+    },
+    {
+      "id": "H2",
+      "request": "R2",
+      "first": "T1",
+      "next": "T2",
+      "platform": "P3",
+      "at": 516,
+      "kind": "physicalTransfer"
+    },
+    {
+      "id": "H3",
+      "request": "R2",
+      "first": "T1",
+      "next": "T2",
+      "platform": "P3",
+      "at": 518,
+      "kind": "helperAvailable"
+    }
+  ],
+  "wayside_reports": [
+    {
+      "id": "U1",
+      "platform": "P1",
+      "visit": "A1",
+      "at": 483,
+      "kind": "empty"
+    },
+    {
+      "id": "U2",
+      "platform": "P1",
+      "visit": "A2",
+      "at": 501,
+      "kind": "passengerWait"
+    },
+    {
+      "id": "U3",
+      "platform": "P3",
+      "visit": "B3",
+      "at": 525,
+      "kind": "assistancePresent"
+    }
+  ]
+}
