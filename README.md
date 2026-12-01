@@ -26,3 +26,39 @@ npm run sample
 ```
 
 `npm run sample -- platforms` 只输出指定表。读取程序输出原始资料，可用于本地重放，记录的出现顺序以各来源说明为准。
+
+## 调度服务
+
+`src/desk.js` 是调度台核心，`src/server.js` 用 Node 自带 `http` 模块暴露接口，站牌、车载设备与调度员共用。
+
+```sh
+npm start          # 启动服务（默认 :8080，PORT 可改）
+npm run replay     # 用 samples/records.json 重放一次演练并打印审计链
+npm test           # 业务规则与重放测试
+```
+
+规则要点：
+
+- 候车按「站台 + 方向」指派下一班符合条件的车；`visits.position` 区分同名站的多次经过，车上下客请求绑定具体一次经过。
+- 已告知乘客的接车班次不会被悄悄更换；只有关站改派（乘客接受后生效）与换车登记才会变更指派。
+- 车载报文以（车辆， 轮值代号， 设备序号）去重，状态迁移只认 `occurred`，与入库顺序 `arrival` 无关；接手前的后车确认不计入新车，补报不改写已办结的停靠。
+- 司机确认进站（approach）后候车不能取消停靠承诺，站台临时关闭是唯一例外。
+- 越站条件：无停靠义务 + 站台确认无人等候 + 车载面板状态可确认；面板失联时「没收到请求」不等于「无人下车」。
+- 换车：`physicalTransfer` 确认前车上乘客仍归原车；候车乘客收到新班次与等待原因。
+- 协助任务转替代站必须接应人员与司机双方确认；关站期间未找妥接应的一律交人工，不记成乘客取消或已送达。
+
+接口（JSON）：
+
+| 方法 | 路径 | 用途 |
+| --- | --- | --- |
+| POST | `/admin/platforms` `/admin/trips` `/admin/visits` | 登记基础资料 |
+| POST | `/wayside/requests` | 候车请求（站台 + 方向），返回接车班次 |
+| POST | `/wayside/requests/:id/cancel` `/accept` | 撤掉未锁定候车 / 接受邻站接车 |
+| GET | `/wayside/requests/:id`、`/wayside/platforms/:id?direction&at` | 站牌视图：还能在哪里等、还有没有车来 |
+| POST | `/wayside/reports` | 站台回报（empty / passengerWait / assistancePresent） |
+| POST | `/cab/messages` | 车载报文（bell / approach / actualStop / passed / takeoverConfirmed） |
+| POST | `/cab/panel` | 车载面板状态上报 |
+| GET | `/cab/trips/:trip/visits/:visit/obligations?at` | 司机到站前查询停靠义务与可执行动作 |
+| POST | `/dispatch/requests` `/closures` `/handovers` | 调度员登记协助任务、关站、换车 |
+| GET | `/dispatch/requests/:id` | 凭请求号追溯：分配、改派原因、接管人、实际结果 |
+| GET | `/dispatch/visits/:id`、`/dispatch/attention` | 停靠结论与待人工处理队列 |

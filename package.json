@@ -8,6 +8,8 @@
   },
   "scripts": {
     "sample": "node tools/read-sample.js",
+    "replay": "node tools/replay-sample.js",
+    "start": "node src/server.js",
     "test": "node --test"
   }
 }
